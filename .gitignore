@@ -1,0 +1,28 @@
+.venv/
+node_modules/
+.runtime/
+__pycache__/
+artifacts/
+*.pyc
+releases/
+
+# Local settings, signing material and editor files
+.env
+.env.*
+!.env.example
+*.log
+*.jks
+*.keystore
+key.properties
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Generated packages and coverage
+dist/
+build/
+coverage/
+.coverage
+*.apk
+*.aab

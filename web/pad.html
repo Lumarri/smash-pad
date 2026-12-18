@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#111318"><meta name="mobile-web-app-capable" content="yes">
+  <title>Smash Pad · Jugador 2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c7f464'/%3E%3Cpath d='M23 6 10 23h10l-3 12 14-19H21z' fill='%23111318'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css"><script src="/assets/pad.js" defer></script>
+</head>
+<body class="pad-page">
+  <main class="controller" id="controller">
+    <header class="pad-header"><a class="brand" href="#"><span class="brand-mark">ϟ</span> SMASH<span class="brand-light">PAD</span><span class="player-tag">P2</span></a><div class="pad-network"><i id="connection-light"></i><span id="pad-status">Conectando…</span><span id="latency">— ms</span></div><button id="fullscreen" class="icon-button" aria-label="Pantalla completa">⛶</button></header>
+    <div class="portrait-hint">↻ Gira el celular para jugar más cómodo</div>
+    <section class="shoulders" aria-label="Escudos y agarre"><button class="shoulder control-button" data-key="l"><b>L</b><span>ESCUDO</span></button><button class="start-button control-button" data-key="start">START <span>Ⅱ</span></button><button class="shoulder control-button grab" data-key="z"><b>Z</b><span>AGARRAR</span></button><button class="shoulder control-button" data-key="r"><b>R</b><span>ESCUDO</span></button></section>
+    <section class="play-surface">
+      <div class="move-zone"><div class="stick-caption">MOVER <span>8 DIRECCIONES</span></div><div class="joystick" id="main-stick" role="group" aria-label="Palanca de movimiento"><div class="stick-cross"></div><span class="stick-direction north">↑</span><span class="stick-direction east">→</span><span class="stick-direction south">↓</span><span class="stick-direction west">←</span><div class="stick-knob" id="main-knob"><span></span></div></div><div class="stick-footnote" id="stick-hint">Desliza para mover <span>·</span> Centro: detener</div></div>
+      <div class="center-zone"><div class="c-caption">ATAQUES SMASH</div><div class="joystick c-stick" id="c-stick" role="group" aria-label="Palanca derecha (C) para ataques smash"><div class="stick-cross"></div><div class="stick-knob" id="c-knob"><span>C</span></div><span class="c-arrow up">↑</span><span class="c-arrow right">→</span><span class="c-arrow down">↓</span><span class="c-arrow left">←</span></div><span class="center-note">MIRA LA PANTALLA<br>DE TU PC</span></div>
+      <div class="actions-zone" aria-label="Botones de acción"><div class="action-cluster"><button class="action-button control-button jump-x" data-key="x"><b>X</b><span>SALTAR</span></button><button class="action-button control-button jump-y" data-key="y"><b>Y</b><span>SALTAR</span></button><button class="action-button control-button special-b" data-key="b"><b>B</b><span>ESPECIAL</span></button><button class="action-button control-button attack-a" data-key="a"><b>A</b><span>ATACAR</span></button></div></div>
+    </section>
+    <footer class="pad-footer"><span id="game-hint">Selecciona Cemu o Dolphin en el panel de la PC.</span><button id="vibration" aria-label="Activar o desactivar vibración">VIBRACIÓN: NO</button></footer>
+  </main>
+  <div class="connection-overlay" id="connection-overlay" hidden><div class="overlay-card"><span class="brand-mark">ϟ</span><h1 id="overlay-title">No hay conexión</h1><p id="overlay-message">Vuelve a escanear el QR que aparece en la PC.</p><button id="reconnect" class="primary-button">Reconectar ↻</button></div></div>
+</body>
+</html>

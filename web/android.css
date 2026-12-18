@@ -1,0 +1,10 @@
+.pair-code{margin-top:13px;padding:11px 13px;border:1px solid #c7f46433;background:#c7f46408;border-radius:9px;display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;justify-content:space-between}
+.pair-code span{font-size:7px;letter-spacing:1.1px;color:#a7b893}
+.pair-code strong{font-size:22px;color:var(--lime);font-weight:650;letter-spacing:3px;font-variant-numeric:tabular-nums}
+.emulator-control{margin-top:18px}
+.emulator-control label{font-size:11px;color:var(--muted)}
+#emulator-select{max-width:60%;padding:9px 12px;background:#11141a;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12px}
+#emulator-select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#emulator-game{margin-top:9px;font-size:10px;color:var(--muted)}
+#profile-path{margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:620px){.pair-code{padding:8px;gap:6px}.pair-code strong{font-size:19px}.pair-code span{font-size:6px;letter-spacing:.6px}}

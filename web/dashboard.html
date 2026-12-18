@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318"><title>Smash Pad · Tu sala de juego</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c7f464'/%3E%3Cpath d='M23 6 10 23h10l-3 12 14-19H21z' fill='%23111318'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/android.css"><script src="/assets/dashboard.js" defer></script>
+</head>
+<body class="dashboard">
+  <header class="site-header"><a class="brand" href="/"><span class="brand-mark">ϟ</span> SMASH<span class="brand-light">PAD</span></a><span class="local-badge"><i></i> CONEXIÓN LOCAL</span></header>
+  <main class="dashboard-main">
+    <div class="eyebrow">TU PC + TU APP ANDROID EN FLUTTER</div>
+    <h1>Un celular.<br>Un rival más<span class="lime">.</span></h1>
+    <p class="intro">El segundo mando ya está en tu bolsillo.<br>Conéctalo y que empiece la partida.</p>
+
+    <section class="connection-grid">
+      <article class="card connect-card">
+        <div class="card-heading"><span class="step-number">01</span><div><h2>Conecta el celular</h2><p>Conecta tu PC a la zona Wi-Fi de tu Android.</p></div></div>
+        <div class="pairing-content"><div class="qr-wrap"><img id="qr" alt="QR para descargar el APK Android" width="200" height="200"><span>INSTALA SMASH PAD</span></div>
+          <div class="pairing-copy"><span class="tiny-label">APP ANDROID · FLUTTER</span><h3>Instala el APK.<br>Conecta y juega.</h3><p>Escanea el QR para instalar. En la app escribe esta IP de la PC:</p>
+            <div class="url-box"><code id="phone-url">Preparando conexión…</code><button class="icon-button" id="copy-url" aria-label="Copiar enlace">⧉</button></div>
+            <select id="network" aria-label="Elegir dirección de red" hidden></select>
+            <div class="pair-code"><span>CÓDIGO PARA LA APP</span><strong id="pair-code">— — — — — —</strong></div>
+            <a id="preview-link" class="text-link" target="_blank" rel="noreferrer">Descargar APK Android ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="card status-card">
+        <div class="card-heading"><span class="step-number">02</span><div><h2>Prepara la partida</h2><p>Dos jugadores. Una pantalla.</p></div></div>
+        <div class="mode-control emulator-control"><label for="emulator-select">¿Dónde vas a jugar?</label><select id="emulator-select" aria-label="Emulador"><option value="cemu">Cemu · Wii U</option><option value="dolphin">Dolphin · GameCube / Wii</option></select></div>
+        <p id="emulator-game">Super Smash Bros. for Wii U</p>
+        <div class="player-row"><span class="player-avatar p1">P1</span><div><strong>Tu teclado</strong><small>W A S D · J K · Espacio</small></div><span class="pill">LISTO</span></div>
+        <div class="player-row"><span class="player-avatar p2">P2</span><div><strong id="phone-name">Tu Android</strong><small id="connection-detail">Esperando al segundo jugador…</small></div><span class="pill waiting" id="phone-pill">ESPERANDO</span></div>
+        <div class="connection-note" id="focus-note">Abre Cemu y carga los perfiles de abajo.</div>
+        <div class="mode-control"><span>Modo de uso</span><div class="segmented"><button id="game-mode" class="selected">Jugar</button><button id="test-mode">Probar mando</button></div></div>
+        <div class="live-inputs" id="live-inputs" aria-live="polite">Pulsa botones en el celular para verlos aquí.</div>
+      </article>
+    </section>
+
+    <section class="card setup-card">
+      <div class="setup-heading"><div><span id="setup-label" class="tiny-label">UNA SOLA VEZ · CEMU</span><h2>Deja listos los dos mandos</h2></div><button id="install-profiles" class="primary-button">Instalar perfiles <span>↗</span></button></div>
+      <div id="setup-cemu" class="setup-steps"><div><span>1</span><p>En Cemu, abre <strong>Options → Input settings</strong>. Usa <strong>Wii U GamePad</strong> para <strong>Controller 1</strong> y <strong>Wii U Pro Controller</strong> para <strong>Controller 2</strong>, ambos con API <strong>Keyboard</strong>.</p></div><div><span>2</span><p>En <strong>Profile</strong>, carga <strong>SmashPad-P1-Teclado</strong> en <strong>Controller 1</strong> y <strong>SmashPad-P2-Android</strong> en <strong>Controller 2</strong>.</p></div><div><span>3</span><p>Abre <strong>Super Smash Bros. for Wii U</strong>, entra en <strong>Smash</strong> y deja Cemu seleccionado. Activa al jugador 2 desde el celular.</p></div></div>
+      <div id="setup-dolphin" class="setup-steps" hidden><div><span>1</span><p>En Dolphin, abre <strong>Mandos / Controllers</strong>. Activa <strong>Mando estándar / Standard Controller</strong> en los puertos GameCube <strong>1</strong> y <strong>2</strong>.</p></div><div><span>2</span><p>En <strong>Configurar → Perfil</strong>, carga <strong>SmashPad-P1-Teclado</strong> en el puerto 1 y <strong>SmashPad-P2-Android</strong> en el 2. Usa <strong>DInput/0/Keyboard Mouse</strong>.</p></div><div><span>3</span><p>Abre <strong>Melee</strong> o <strong>Brawl</strong>, entra en <strong>Versus</strong> y deja Dolphin seleccionado. Activa al jugador 2 desde el celular.</p></div></div>
+      <p id="profile-result" class="result-message" role="status"></p>
+      <details><summary>Ver controles y ayuda</summary><div class="help-grid"><div><h3>Jugador 1 · Teclado</h3><p>WASD: mover · J: atacar · K: especial · Espacio / I: saltar · L / O: escudo · U: agarrar · Enter: Start · 8 / 5 / 4 / 6: palanca derecha (C).</p></div><div><h3>Jugador 2 · Android</h3><p>Palanca izquierda: mover · A: atacar · B: especial · X / Y: saltar · L / R: escudo · Z: agarrar · START: pausa · C: ataques smash. La palanca usa ocho direcciones.</p></div><div><h3>Si no conecta</h3><p>Mantén encendida la zona Wi-Fi y la PC conectada a ella. Los datos móviles pueden seguir activos. Permite Python en el Firewall si Windows lo solicita; si no aparece el aviso, ejecuta PERMITIR-RED.cmd en la carpeta del proyecto.</p></div><div><h3 id="profile-help-title">Si Cemu no ve los perfiles</h3><p id="profile-help-text">Reabre Input settings o reinicia Cemu. Copia los XML de profiles/cemu a la carpeta controllerProfiles de Cemu. Usa la API Keyboard.</p><p id="profile-path"></p></div></div></details>
+    </section>
+    <footer class="dashboard-footer"><span>HECHO PARA COMPARTIR LA PARTIDA</span><span>Wi-Fi local <b>·</b> Sin cuentas <b>·</b> Sin drivers</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
