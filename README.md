@@ -10,7 +10,9 @@ App **Flutter para Android** que controla al jugador 2 en una PC Windows con **C
 
 ## Descargar o clonar
 
-El APK Android está en [Releases](https://github.com/Lumarri/smash-pad/releases/latest). Para una copia nueva del proyecto, descarga `SmashPad-Android.apk`, crea la carpeta `releases` y guarda el APK dentro. Así el servidor también puede ofrecer la descarga al teléfono. El repositorio contiene el código fuente; las compilaciones se distribuyen como archivos de la versión.
+En [Releases](https://github.com/Lumarri/smash-pad/releases/latest) están el APK Android y **SmashPad-Windows-Portable-v1.1.0.zip**. El ZIP contiene el panel y la consola como ejecutables, Python/Tk y sus dependencias, servidor local, perfiles Cemu/Dolphin, archivos CMD y el APK Android. Extráelo completo y abre **INICIAR.cmd** o **SmashPad.exe**; no necesitas instalar Python.
+
+Para trabajar con el código fuente puedes clonar el repositorio. En ese caso, descarga `SmashPad-Android.apk`, crea la carpeta `releases` y guarda el APK dentro para que el servidor también pueda ofrecerlo al teléfono.
 
 ```powershell
 git clone https://github.com/Lumarri/smash-pad.git
@@ -37,7 +39,7 @@ El código se regenera al reiniciar el servidor. Si cambia la IP al reconectar l
 - **INICIAR.cmd:** panel nativo de Windows con selector de emulador, Jugar/Probar mando, pulsaciones en vivo, instalación de perfiles y botones para copiar IP/código. Usa Tk, incluido con Python; no carga Chromium ni una WebView. Si inicia el servidor, ambos comparten un proceso.
 - **CONSOLA.cmd:** alternativa de texto. Pulsa **1** para Cemu, **2** para Dolphin, **3** para Jugar, **4** para Probar mando, **5** para instalar perfiles y **Q** para detener y salir. También puedes usar Ctrl+C.
 - Minimiza el panel o la consola para seguir jugando. **Cerrar el panel o detener la consola apaga el servidor y libera las teclas.** `DETENER.cmd` también permite detenerlo desde fuera del panel.
-- La carpeta se puede mover junto con sus archivos. Estos lanzadores usan el Python de `.venv`; no son un ejecutable autónomo sin Python. La app Android y la conexión por zona Wi-Fi siguen siendo las mismas.
+- El paquete portátil incluye sus ejecutables y el runtime de Python. Conserva todos sus archivos juntos al moverlo. En una copia del código fuente, los lanzadores usan el Python de `.venv`. La app Android y la conexión por zona Wi-Fi siguen siendo las mismas.
 - El panel web sigue disponible como respaldo en `http://127.0.0.1:8765/`, pero no hace falta abrirlo ni mantener un navegador activo. Para abrirlo de forma explícita, ejecuta `.venv\Scripts\python.exe launcher.py --web`.
 
 ## Configurar Cemu una sola vez
@@ -85,6 +87,8 @@ El celular se traduce a un conjunto de teclas separado del jugador 1. **No apare
 La app Flutter está en `android_app`; sus pasos de compilación están en `android_app/README.md`. El APK de entrega está en `releases/SmashPad-Android.apk`.
 
 El puente de PC necesita Python 3.11 o superior en Windows. `INICIAR.cmd` crea `.venv` e instala las dos dependencias. Node solo se usa para las pruebas de navegador del panel y del mando web de respaldo.
+
+Para generar el ZIP portátil desde el código, primero guarda el APK compilado en `releases/SmashPad-Android.apk` con su archivo `.sha256`; instala `pyinstaller` en `.venv` y ejecuta `.venv\Scripts\python.exe packaging\build_windows.py`. El script empaqueta los dos ejecutables, el runtime y los recursos sin incluir la sesión local. `BUILD-INFO.json` identifica el commit usado para compilar.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v

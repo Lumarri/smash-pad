@@ -1,6 +1,14 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+if exist "SmashPad.exe" (
+  if /I "%~1"=="--console" (
+    "SmashPad-Consola.exe" --console
+  ) else (
+    start "" "SmashPad.exe"
+  )
+  exit /b
+)
 if not exist ".venv\Scripts\python.exe" (
   python -m venv .venv
   if errorlevel 1 goto error

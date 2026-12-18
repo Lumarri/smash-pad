@@ -25,7 +25,7 @@ def main():
         if worker.server_thread:
             worker.server_thread.join()
         return
-    if '--console' in sys.argv:
+    if '--console' in sys.argv or Path(sys.executable).stem.lower() == 'smashpad-consola':
         from console_panel import main as console_main
         try:
             console_main()
